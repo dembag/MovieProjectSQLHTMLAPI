@@ -62,7 +62,6 @@ def add_new_movie():
     """ Gets a new movie title and rating
         and adds them to the database. """
     movies = storage.list_movies()
-    print(movies)
 
     # User input new_movie_title
     while True:
@@ -79,7 +78,6 @@ def add_new_movie():
             break
 
         new_movie_data = omdb.fetch_movie_from_OMDB(new_movie_title)
-        print(new_movie_data)
 
         if new_movie_data is None:
             print(f"{new_movie_title} not found.")
@@ -100,8 +98,9 @@ def add_new_movie():
             else:
                 print(Fore.YELLOW + f"{title}" + Fore.GREEN + " successfully added.")
 
-        enter_to_continue()
+
         break
+    enter_to_continue()
 
 
 def delete_movie():
@@ -244,7 +243,7 @@ def stats():
 def random_movie():
     """ Displays a randomly selected movie and the rating """
     movies = storage.list_movies()
-    print(movies)
+
     if not movies:
         print(Fore.RED + "Database is empty.")
         enter_to_continue()
